@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8e8ee">
+<title>Project Humanoid ♡</title>
+<style>
+:root{--ink:#59434e;--muted:#9a7e89;--rose:#d99eaf;--rose2:#f0cbd6;--pink:#f9e9ee;--paper:#fffaf9;--line:#ead4da;--shadow:0 8px 28px #8d65731a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(#e8c9d2 1px,transparent 1px) 0 0/13px 13px,#f8edf0;color:var(--ink);font:14px/1.5 Georgia,"Times New Roman",serif}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+.app{max-width:720px;margin:auto;min-height:100dvh;padding:14px 13px 94px}
+.frame{background:var(--paper);border:1px solid #dfc5cd;outline:4px double #ead7dc;outline-offset:-7px;box-shadow:var(--shadow);padding:13px;border-radius:9px;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 8px 16px;border-bottom:1px dashed var(--line)}
+.brand{font-size:27px;font-weight:bold;letter-spacing:.5px;color:#b77f93;text-shadow:1px 1px #fff}
+.brand small{display:block;text-align:center;font:9px Arial,sans-serif;letter-spacing:3px;color:#a98c96}
+.orn{color:#c997a8;font-size:18px}
+.tabs{display:flex;gap:7px;overflow:auto;padding:12px 0}
+.tab,.softbtn{border:1px solid var(--line);background:#fff5f7;border-radius:5px;padding:8px 12px;white-space:nowrap;color:#986f7e}
+.tab.active,.primary{background:#dca9b9;color:white;border-color:#dca9b9}
+.panel{background:white;border:1px solid var(--line);border-radius:7px;padding:15px;margin:10px 0;box-shadow:0 3px 12px #b98d9a12}
+h1,h2,h3,p{margin-top:0}h2{font-size:19px;color:#b47e91;margin-bottom:5px}h3{font-size:15px;margin-bottom:8px}
+.sub{color:var(--muted);font-size:12px}
+.welcome{text-align:center;padding:22px 10px}.bow{font-size:27px;color:#d5a1b1}
+.empty{text-align:center;padding:28px 12px;color:var(--muted)}
+.chargrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.charcard{border:1px solid var(--line);background:#fff9fa;border-radius:7px;padding:10px;text-align:center;min-width:0}
+.avatar{width:74px;height:74px;border-radius:50%;object-fit:cover;border:3px solid #f0d5dd;background:#f9e8ed;display:block;margin:0 auto 8px}
+.avatar.small{width:42px;height:42px;margin:0;flex:0 0 42px}
+.name{font-weight:bold;font-size:16px;overflow-wrap:anywhere}
+.desc{font:11px Arial,sans-serif;color:var(--muted);min-height:30px}
+.actions{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:9px}
+.softbtn{font:12px Arial,sans-serif;padding:7px 10px}.primary{background:#dca9b9;color:white}
+.field{margin:12px 0}.field label{display:block;font-size:12px;color:#916d7b;margin-bottom:5px}
+input[type=text],textarea,select{width:100%;border:1px solid var(--line);border-radius:5px;background:#fffafb;padding:10px;outline-color:#dba8b8}
+textarea{min-height:74px;resize:vertical}
+input[type=range]{width:100%;accent-color:#cb91a4}
+.avatarrow{display:flex;align-items:center;gap:12px}
+.chathead{display:flex;align-items:center;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.chathead .avatar{margin:0}
+.messages{min-height:250px;max-height:53vh;overflow:auto;padding:12px 2px}
+.msg{display:flex;gap:8px;align-items:flex-end;margin:10px 0}
+.msg.me{justify-content:flex-end}
+.bubble{max-width:82%;padding:10px 12px;border:1px solid #ecd7dd;background:#fff5f7;border-radius:12px 12px 12px 3px;white-space:pre-wrap;overflow-wrap:anywhere}
+.me .bubble{background:#f1dce3;border-radius:12px 12px 3px 12px}
+.msg .avatar{width:30px;height:30px;margin:0;flex:0 0 30px}
+.composer{display:flex;gap:7px;border-top:1px dashed var(--line);padding-top:10px}
+.composer input{flex:1;min-width:0}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#fff9faee;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:7px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:4}
+.bottomnav button{border:0;background:transparent;color:#997783;padding:6px 12px;font:11px Arial,sans-serif}
+.bottomnav button span{display:block;font-size:18px}
+.notice{background:#fff4e9;border:1px solid #eedac5;color:#866a57;padding:9px;border-radius:5px;font:11px Arial,sans-serif;margin-top:12px}
+hr{border:0;border-top:1px dashed var(--line);margin:14px 0}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="app"><main class="frame">
+<header class="top"><div class="orn">୨୧</div><div class="brand">Project Humanoid<small>YOUR LITTLE CHARACTER LIBRARY</small></div><div class="orn">♡</div></header>
+<nav class="tabs" id="tabs">
+<button class="tab active" data-page="home">♡ Library</button><button class="tab" data-page="create">＋ Create</button><button class="tab" data-page="memories">✧ Memories</button><button class="tab" data-page="settings">⚙ Settings</button>
+</nav>
+<section id="home" class="page">
+<div class="panel welcome"><div class="bow">୨୧</div><h2>Your little world</h2><p class="sub">A home for every character, story, and conversation.</p></div>
+<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h2>My characters</h2><button class="softbtn primary" id="newChar">＋ New character</button></div><div id="charList" class="chargrid"></div></div>
+</section>
+<section id="create" class="page hidden">
+<div class="panel"><h2 id="formTitle">Create a character</h2><p class="sub">Give your character their own identity and little details.</p>
+<input id="editId" type="hidden">
+<div class="field"><label>Profile picture</label><div class="avatarrow"><img id="preview" class="avatar" alt="Character preview"><div><input id="avatarFile" type="file" accept="image/*"><div class="sub">Choose an image from your Photos or Files.</div><button class="softbtn" id="removeAvatar" type="button">Remove picture</button></div></div></div>
+<div class="field"><label>Name</label><input id="cName" type="text" placeholder="Character name"></div>
+<div class="field"><label>Short description</label><input id="cDesc" type="text" placeholder="A little description"></div>
+<div class="field"><label>Backstory</label><textarea id="cBack" placeholder="Where they come from, their history..."></textarea></div>
+<div class="field"><label>Core personality</label><textarea id="cPerson" placeholder="Who they are at their core..."></textarea></div>
+<div class="field"><label>Speech style and mannerisms</label><textarea id="cSpeech" placeholder="How they speak, phrases, habits..."></textarea></div>
+<div class="field"><label>Relationship / role</label><input id="cRole" type="text" placeholder="Friend, rival, knight, classmate..."></div>
+<div class="field"><label>First message</label><textarea id="cGreeting" placeholder="What they say when the chat begins..."></textarea></div>
+<h3>Personality settings</h3><div id="sliders"></div>
+<div class="actions"><button class="softbtn" id="cancelEdit">Cancel</button><button class="softbtn primary" id="saveChar">Save character ♡</button></div>
+</div></section>
+<section id="chat" class="page hidden"><div class="panel"><div class="chathead"><img id="chatAvatar" class="avatar" alt=""><div style="flex:1"><h2 id="chatName" style="margin:0"></h2><div id="chatDesc" class="sub"></div></div><button class="softbtn" id="editFromChat">Edit</button></div><div id="messages" class="messages"></div><div class="composer"><input id="messageInput" type="text" placeholder="Write a message..." autocomplete="off"><button class="softbtn primary" id="send">Send ♡</button></div><div class="notice">Prototype preview: messages are saved in this browser, but an AI model is not connected yet.</div></div></section>
+<section id="memories" class="page hidden"><div class="panel"><h2>Character memories</h2><p class="sub">Each character has a separate memory shelf.</p><div id="memoryContent"></div></div></section>
+<section id="settings" class="page hidden"><div class="panel"><h2>Settings & backup</h2><p class="sub">Keep a copy of your characters and conversations.</p><div class="actions"><button class="softbtn primary" id="export">Export backup</button><label class="softbtn">Import backup<input id="importFile" type="file" accept="application/json" hidden></label></div><hr><p class="sub">Your information is stored in this browser when the browser supports local storage. Export backups regularly. Clearing website data may erase it.</p></div></section>
+<footer class="sub" style="text-align:center;padding:12px">made with care ♡ Project Humanoid</footer>
+</main></div>
+<nav class="bottomnav"><button data-page="home"><span>⌂</span>Library</button><button data-page="create"><span>＋</span>Create</button><button data-page="memories"><span>♡</span>Memories</button><button data-page="settings"><span>⚙</span>Settings</button></nav>
+<script>
+const $=id=>document.getElementById(id);
+const blankAvatar='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="#f7e5eb"/><text x="50" y="63" font-size="42" text-anchor="middle" fill="#c995a7">♡</text></svg>');
+const keys=['warmth','energy','humor','formality','confidence','expressiveness','curiosity','reservedness','dramatic flair','initiative'];
+let characters=[],activeId=null,draftAvatar='';
+try{characters=JSON.parse(localStorage.getItem('ph_characters')||'[]')}catch(e){characters=[]}
+function persist(){try{localStorage.setItem('ph_characters',JSON.stringify(characters));return true}catch(e){alert('Browser storage is unavailable or full. Export a backup, or open the app from a normal website origin.');return false}}
+function avatar(c){return c.avatar||blankAvatar}
+function page(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==p));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='home')renderList();if(p==='memories')renderMemories();if(p==='chat')renderChat()}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
+function makeSliders(vals={}){$('sliders').innerHTML='';keys.forEach(k=>{let v=vals[k]??5, id='s_'+k.replaceAll(' ','_');let d=document.createElement('div');d.className='field';d.innerHTML=`<label>${k[0].toUpperCase()+k.slice(1)}: <b id="${id}_v">${v}/10</b></label><input type="range" min="1" max="10" value="${v}" id="${id}">`;$('sliders').append(d);$(id).addEventListener('input',()=>$(id+'_v').textContent=$(id).value+'/10')})}
+makeSliders();
+function openCreate(c){$('formTitle').textContent=c?'Edit character':'Create a character';$('editId').value=c?.id||'';$('cName').value=c?.name||'';$('cDesc').value=c?.desc||'';$('cBack').value=c?.back||'';$('cPerson').value=c?.person||'';$('cSpeech').value=c?.speech||'';$('cRole').value=c?.role||'';$('cGreeting').value=c?.greeting||'';draftAvatar=c?.avatar||'';$('preview').src=draftAvatar||blankAvatar;makeSliders(c?.traits||{});page('create')}
+$('newChar').onclick=()=>openCreate();$('cancelEdit').onclick=()=>page(activeId?'chat':'home');$('avatarFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{draftAvatar=r.result;$('preview').src=draftAvatar};r.readAsDataURL(f)};$('removeAvatar').onclick=()=>{draftAvatar='';$('preview').src=blankAvatar;$('avatarFile').value=''};
+$('saveChar').onclick=()=>{let name=$('cName').value.trim();if(!name){alert('Please give your character a name first.');return}let id=$('editId').value||('char_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2));let old=characters.find(c=>c.id===id);let traits={};keys.forEach(k=>traits[k]=+$('s_'+k.replaceAll(' ','_')).value);let c={id,name,desc:$('cDesc').value,back:$('cBack').value,person:$('cPerson').value,speech:$('cSpeech').value,role:$('cRole').value,greeting:$('cGreeting').value,avatar:draftAvatar,traits,messages:old?.messages||[],memories:old?.memories||[]};let i=characters.findIndex(x=>x.id===id);if(i>=0)characters[i]=c;else characters.push(c);persist();activeId=id;page('chat')};
+function renderList(){$('charList').innerHTML='';if(!characters.length){$('charList').innerHTML='<div class="empty" style="grid-column:1/-1">୨୧<br><br>Your character library is waiting.<br>Create your first character to begin.</div>';return}characters.forEach(c=>{let d=document.createElement('div');d.className='charcard';d.innerHTML=`<img class="avatar" src="${avatar(c)}" alt=""><div class="name"></div><div class="desc"></div><div class="actions"><button class="softbtn primary">Chat</button><button class="softbtn">Edit</button><button class="softbtn">Delete</button></div>`;d.querySelector('.name').textContent=c.name;d.querySelector('.desc').textContent=c.desc||c.role||'Your character';let [chat,edit,del]=d.querySelectorAll('button');chat.onclick=()=>{activeId=c.id;page('chat')};edit.onclick=()=>openCreate(c);del.onclick=()=>{if(confirm('Delete '+c.name+' and their saved chat and memories?')){characters=characters.filter(x=>x.id!==c.id);persist();renderList()}};$('charList').append(d)})}
+function active(){return characters.find(c=>c.id===activeId)}
+function renderChat(){let c=active();if(!c){page('home');return}$('chatAvatar').src=avatar(c);$('chatName').textContent=c.name;$('chatDesc').textContent=c.desc||c.role||'';$('messages').innerHTML='';if(!c.messages.length&&c.greeting){c.messages.push({who:'them',text:c.greeting});persist()}c.messages.forEach(m=>{let d=document.createElement('div');d.className='msg '+(m.who==='me'?'me':'');if(m.who!=='me'){let im=document.createElement('img');im.className='avatar';im.src=avatar(c);d.append(im)}let b=document.createElement('div');b.className='bubble';b.textContent=m.text;d.append(b);$('messages').append(d)});$('messages').scrollTop=$('messages').scrollHeight}
+function send(){let c=active(),t=$('messageInput').value.trim();if(!c||!t)return;c.messages.push({who:'me',text:t});$('messageInput').value='';persist();renderChat()}$('send').onclick=send;$('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter')send()});$('editFromChat').onclick=()=>openCreate(active());
+function renderMemories(){$('memoryContent').innerHTML='';if(!characters.length){$('memoryContent').textContent='Create a character first.';return}characters.forEach(c=>{let d=document.createElement('div');d.className='panel';let h=document.createElement('h3');h.textContent=c.name;d.append(h);let list=document.createElement('div');(c.memories||[]).forEach((m,i)=>{let row=document.createElement('p');row.textContent='♡ '+m+' ';let del=document.createElement('button');del.className='softbtn';del.textContent='Delete';del.onclick=()=>{c.memories.splice(i,1);persist();renderMemories()};row.append(del);list.append(row)});d.append(list);let inp=document.createElement('input');inp.type='text';inp.placeholder='Add a memory for '+c.name;let btn=document.createElement('button');btn.className='softbtn primary';btn.textContent='Save memory';btn.onclick=()=>{if(inp.value.trim()){c.memories=c.memories||[];c.memories.push(inp.value.trim());persist();renderMemories()}};d.append(inp,btn);$('memoryContent').append(d)})}
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify(characters,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='project-humanoid-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let data=JSON.parse(r.result);if(!Array.isArray(data))throw 0;characters=data;persist();page('home');alert('Backup imported!')}catch(err){alert('That backup file could not be read.')}};r.readAsText(f)};
+renderList();
+</script></body></html>
